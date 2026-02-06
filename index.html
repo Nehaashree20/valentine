@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Important notice</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ffd6e8, #ffeaf4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .card {
+        background: #C9184A;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        text-align: center;
+        max-width: 420px;
+        width: 90%;
+        position: relative;
+        z-index: 2;
+    }
+
+    .slide {
+        display: none;
+        animation: fade 0.6s ease;
+    }
+
+    .slide.active {
+        display: block;
+    }
+
+    @keyframes fade {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+        color: #FFF1E6;
+        font-size: 2rem;
+    }
+
+    p {
+        color: #000000;
+        font-size: 1.1rem;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 1.05rem;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 12px;
+        transition: 0.2s ease;
+    }
+
+    .next {
+        background: #ff4d88;
+        color: white;
+    }
+
+    .next:hover {
+        background: #ff2f73;
+        transform: scale(1.05);
+    }
+
+    #yesBtn {
+        background: #ff4d88;
+        color: white;
+    }
+
+    #noBtn {
+        background: #ffffff;
+        color: #000000;
+        position: absolute;
+    }
+
+    /* Hearts */
+    .heart {
+        position: absolute;
+        font-size: 18px;
+        animation: float 6s linear infinite;
+        opacity: 0.6;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh); }
+        100% { transform: translateY(-10vh); }
+    }
+
+    /* Confetti */
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        opacity: 0.9;
+        animation: confetti-fall 3s linear forwards;
+    }
+
+    @keyframes confetti-fall {
+        0% { transform: translateY(0) rotate(0); }
+        100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- Slide 1 -->
+    <div class="slide active">
+        <h1>Hello <span id="name"></span> 💛</h1>
+        <p>This took me awhile but here it goes...</p>
+        <button class="next">Next, please!</button>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+        <h1>So, I have an important question for you</h1>
+        <p>You’ve been on my mind a little too much lately and I'm not complaining</p>
+        <button class="next">And?</button>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+        <h1>and honestly…</h1>
+        <p>I think we’d make a pretty cute Valentine duo, don't you think?</p>
+        <button class="next">Well, I guess so...</button>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide">
+        <h1>So Mr Narasimha💛</h1>
+        <p>Will you be my Valentine?</p>
+        <button id="yesBtn">Yes💛</button>
+        <button id="noBtn">No, i'll kill you lol</button>
+    </div>
+
+</div>
+
+<script>
+    // ✨ PERSONALISE NAME
+    document.getElementById("name").innerText = "Narasimha";
+
+    const slides = document.querySelectorAll(".slide");
+    const nextButtons = document.querySelectorAll(".next");
+    let currentSlide = 0;
+
+    nextButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            slides[currentSlide].classList.remove("active");
+            currentSlide++;
+            slides[currentSlide].classList.add("active");
+        });
+    });
+
+    // No button escape 😈
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * 200 - 100;
+        const y = Math.random() * 200 - 100;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    // Yes click 💖
+    document.getElementById("yesBtn").addEventListener("click", () => {
+        launchConfetti();
+        document.querySelector(".card").innerHTML = `
+            <h1>HELLL YEAHHHHH🎉</h1>
+            <p>Good choice, sayang (had no choice, i know)</p>
+            <p>AHH GUESS YOU'RE STUCK WITH ME!!!</p>
+        `;
+    });
+
+    // Confetti
+    function launchConfetti() {
+        const colors = ["#ff4d88", "#ffd700", "#ff8c00", "#ff69b4", "#c77dff"];
+        for (let i = 0; i < 120; i++) {
+            const c = document.createElement("div");
+            c.className = "confetti";
+            c.style.left = Math.random() * 100 + "vw";
+            c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            c.style.animationDuration = (Math.random() * 2 + 2) + "s";
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 3000);
+        }
+    }
+
+    // Floating hearts 💕
+    for (let i = 0; i < 15; i++) {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerText = "💗";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        document.body.appendChild(h);
+    }
+</script>
+
+</body>
+</html>
